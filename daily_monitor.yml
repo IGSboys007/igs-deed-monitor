@@ -1,0 +1,41 @@
+name: IGS Daily Deed Monitor
+
+on:
+  # Runs every weekday at 7:00 AM Eastern (12:00 UTC)
+  schedule:
+    - cron: '0 12 * * 1-5'
+
+  # Also lets you trigger it manually from GitHub anytime
+  workflow_dispatch:
+
+jobs:
+  run-monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Pull your repo code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Set up Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 lxml
+
+      # 4. Run the monitor script
+      - name: Run NJ Recorder Monitor
+        run: python nj_recorder_monitor.py
+
+      # 5. Upload the CSV as a downloadable artifact
+      #    Available in GitHub Actions → your run → Artifacts section
+      - name: Upload leads CSV
+        uses: actions/upload-artifact@v4
+        with:
+          name: igs-leads-${{ github.run_id }}
+          path: leads/
+          retention-days: 30
