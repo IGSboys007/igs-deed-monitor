@@ -29,7 +29,7 @@ jobs:
 
       # 4. Run the monitor script
       - name: Run NJ Recorder Monitor
-        run: python nj_recorder_monitor.py
+        run: python nj_recorder_monitor_v2.py
 
       # 5. Upload the CSV as a downloadable artifact
       #    Available in GitHub Actions → your run → Artifacts section
